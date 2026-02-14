@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Diego 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink-dark:#ff4d6d;
+--glass:rgba(255,255,255,0.85);
+}
+
+/* 💫 FONDO MÁGICO */
+body{
+margin:0;
+font-family:'Quicksand',sans-serif;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+overflow-x:hidden;
+background: linear-gradient(-45deg,#fff5f7,#ffe4e1,#ffd6e0,#fff0f3);
+background-size:400% 400%;
+animation:gradientBG 20s ease infinite;
+cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym57.cur'), auto;
+}
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* 🌸 PÉTALOS Y CONFETI */
+.petal{
+position:fixed;
+top:-10%;
+font-size:18px;
+opacity:0.8;
+z-index:-1;
+animation:fall linear forwards;
+pointer-events:none;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh) translateX(0) rotate(0deg);}
+50%{transform:translateY(50vh) translateX(30px) rotate(180deg);}
+100%{transform:translateY(110vh) translateX(60px) rotate(360deg);}
+}
+
+/* 💌 SOBRE */
+.envelope-wrapper{
+position:relative;
+width:320px;
+height:220px;
+margin-top:150px;
+cursor:pointer;
+z-index:10;
+transition:transform 0.3s ease;
+}
+.envelope-wrapper:hover{transform:scale(1.05);}
+.envelope{
+position:relative;
+width:100%;
+height:100%;
+background:#ff8fa3;
+border-radius:0 0 10px 10px;
+box-shadow:0 15px 35px rgba(255,77,109,0.3);
+}
+.envelope::before{
+content:"";
+position:absolute;
+top:0; left:0;
+border-style:solid;
+border-width:110px 160px 0 160px;
+border-color:#ff8fa3 transparent transparent transparent;
+transform-origin:top;
+transition:0.6s ease;
+z-index:2;
+}
+.envelope-wrapper.open .envelope::before{
+transform:rotateX(180deg);
+}
+.heart-seal{
+position:absolute;
+top:90px; left:145px;
+width:35px; height:35px;
+background:var(--pink-dark);
+transform:rotate(45deg);
+z-index:3;
+transition:0.5s;
+}
+.heart-seal::before,.heart-seal::after{
+content:"";
+position:absolute;width:35px;height:35px;background:var(--pink-dark);border-radius:50%;
+}
+.heart-seal::before{left:-18px;}
+.heart-seal::after{top:-18px;}
+.envelope-wrapper.open .heart-seal{
+opacity:0; transform:scale(0);
+}
+
+/* 📜 CARTA */
+.letter{
+position:absolute; top:10px; left:15px;
+width:290px; height:190px;
+background:white; padding:25px;
+overflow:hidden; border-radius:5px;
+transition:0.8s ease; z-index:1;
+}
+.envelope-wrapper.open .letter{
+position:fixed;
+top:50%; left:50%;
+transform:translate(-50%,-50%);
+width:90%; max-width:700px;
+max-height:80vh; overflow-y:auto;
+padding:40px;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+z-index:200;
+}
+.message-content{
+font-family:'Dancing Script',cursive;
+font-size:1.3rem;
+line-height:1.7; white-space:pre-wrap;
+}
+
+/* 🕯 OVERLAY MAGICO */
+.overlay{
+position:fixed; top:0; left:0;
+width:100%; height:100%;
+background:rgba(0,0,0,0.4);
+opacity:0; pointer-events:none;
+transition:0.5s; z-index:100;
+}
+.overlay.show{opacity:1;}
+
+/* ⏳ CONTADOR */
+.extra-content{
+width:90%; max-width:850px;
+background:var(--glass);
+backdrop-filter:blur(10px);
+margin:30px 0;
+padding:30px;
+border-radius:25px;
+text-align:center;
+opacity:0; transform:translateY(30px);
+animation:fadeUp 1s ease forwards;
+}
+.extra-content:nth-child(2){animation-delay:0.3s;}
+.extra-content:nth-child(3){animation-delay:0.6s;}
+.extra-content:nth-child(4){animation-delay:0.9s;}
+@keyframes fadeUp{to{opacity:1; transform:translateY(0);}}
+
+/* Temporizador */
+.timer-display{
+font-size:2.5rem;
+color:var(--pink-dark);
+font-family:'Great Vibes',cursive;
+}
+
+/* 🌸 GALERÍA POLAROID */
+.gallery{
+display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;
+}
+.gallery img{
+width:100%; height:250px; object-fit:cover;
+border-radius:10px; border:10px solid white;
+box-shadow:0 15px 25px rgba(0,0,0,0.2);
+transition:0.5s; transform:rotate(-2deg);
+animation:float 4s ease-in-out infinite;
+}
+.gallery img:nth-child(2){transform:rotate(2deg); animation-delay:1s;}
+.gallery img:nth-child(3){transform:rotate(-3deg); animation-delay:2s;}
+.gallery img:hover{transform:scale(1.08) rotate(0deg); z-index:10;}
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(-2deg);}
+50%{transform:translateY(-10px) rotate(1deg);}
+}
+
+/* 💌 BOTÓN POEMA */
+.poem-btn{
+background:var(--pink-dark); color:white;
+border:none; padding:12px 25px; border-radius:25px;
+cursor:pointer; transition:0.3s; box-shadow:0 0 15px rgba(255,77,109,0.6);
+}
+.poem-btn:hover{transform:scale(1.05); box-shadow:0 0 25px rgba(255,77,109,1);}
+
+/* 📜 PERGAMINO ANIMADO */
+.scroll-container{
+max-height:0; overflow:hidden; transition:1s ease; margin-top:20px;
+}
+.scroll-container.show{max-height:500px;}
+.scroll-paper{
+background:linear-gradient(#fff8dc,#f5deb3);
+padding:30px; border-radius:10px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+position:relative;
+animation:unroll 1s ease forwards; transform-origin:top;
+}
+.scroll-paper::before,.scroll-paper::after{
+content:""; position:absolute; left:0; width:100%; height:15px; background:#e6c79c; border-radius:50%;
+}
+.scroll-paper::before{top:-10px;}
+.scroll-paper::after{bottom:-10px;}
+@keyframes unroll{0%{transform:scaleY(0);}100%{transform:scaleY(1);}}
+</style>
+</head>
+<body>
+
+<div id="overlay" class="overlay"></div>
+
+<div class="envelope-wrapper" id="wrapper" onclick="toggleLetter()">
+<div class="envelope">
+<div class="heart-seal"></div>
+<div class="letter">
+<div class="message-content">
+Diego.
+
+A veces me quedo pensando en cómo alguien puede llegar a significar tanto, y siempre termino pensando en ti. No sé en qué momento te volviste mi pensamiento favorito, pero ahora estás en casi todos mis días y en todos mis sentimientos,
+te amo de una manera que no sé explicar, te amo cuando me cuentas tus cosas, cuando confías en mí, cuando simplemente estás ahí,
+eres el hombre de mi vida, Y no lo digo a la ligera, lo digo porque contigo siento algo diferente, algo que me da paz y al mismo tiempo me llena de emoción, me haces sentir querida, cuidada y especial, incluso a la distancia, hasta los días normales se vuelven especiales si sé que voy a hablar contigo, gracias por existir en mi vida y por dejarme ser parte de la tuya, hombre de mi vida no sé exactamente en qué momento te volviste tan importante para mí, te amo en los días buenos y en los no tan buenos, simplemente estás, te amo por tu forma de ser, por cómo sin darte cuenta logras calmarme.
+A veces no encuentro las palabras perfectas para explicarte lo que siento, pero quiero que sepas que lo que hay en mi corazón es sincero no es algo pasajero, no es un capricho, es algo profundo que crece cada día.
+</div>
+</div>
+</div>
+</div>
+
+<div class="extra-content">
+<h3>Cuenta regresiva 💕</h3>
+<div id="countdown" class="timer-display"></div>
+</div>
+
+<div class="extra-content">
+<h2>You and Me</h2>
+<div class="gallery">
+<img src="diego1.jpeg">
+<img src="diego2.jpeg">
+<img src="diego3.jpeg">
+</div>
+</div>
+
+<div class="extra-content">
+<h2>Poema secreto 🔐</h2>
+<button onclick="revelarPoema()" class="poem-btn">Descubrir poema</button>
+<div id="scrollContainer" class="scroll-container">
+<div class="scroll-paper">
+<p id="poema" class="message-content"></p>
+</div>
+</div>
+</div>
+
+<!-- 🎵 YOUTUBE MÚSICA -->
+<div id="player"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+/* 🌸 PÉTALOS */
+function createPetal(){
+const petal=document.createElement("div");
+petal.classList.add("petal");
+petal.innerHTML=["🌸","🌺","💮"][Math.floor(Math.random()*3)];
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(Math.random()*5+5)+"s";
+petal.style.fontSize=(Math.random()*12+18)+"px";
+petal.style.transform=`rotate(${Math.random()*360}deg)`;
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),10000);
+}
+setInterval(createPetal,500);
+
+/* ✨ BRILLITOS */
+function createSparkle(){
+const sparkle=document.createElement("div");
+sparkle.innerHTML="✨";
+sparkle.style.position="fixed";
+sparkle.style.left=Math.random()*100+"vw";
+sparkle.style.top=Math.random()*100+"vh";
+sparkle.style.opacity="0.8";
+sparkle.style.fontSize="12px";
+sparkle.style.animation="fadeSparkle 2s linear forwards";
+sparkle.style.pointerEvents="none";
+document.body.appendChild(sparkle);
+setTimeout(()=>sparkle.remove(),2000);
+}
+setInterval(createSparkle,800);
+
+/* ✨ ABRIR CARTA */
+function toggleLetter(){
+const wrapper=document.getElementById("wrapper");
+const overlay=document.getElementById("overlay");
+wrapper.classList.toggle("open");
+overlay.classList.toggle("show");
+if(wrapper.classList.contains("open") && player && player.playVideo){
+    player.playVideo();
+}
+}
+
+/* ⏳ CONTADOR */
+const targetDate=new Date("August 7, 2026 12:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=targetDate-now;
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+const s=Math.floor((diff%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=
+diff>0?`${d}d ${h}h ${m}m ${s}s`:"💖 Nuestro día ha llegado 💖";
+},1000);
+
+/* ✍️ POEMAS */
+const poemas=[
+`Diego, eres mi pensamiento favorito y mi alegría diaria, me haces sonreír aún en los días nublados.`,
+`Si tuviera mil oportunidades, mil veces te elegiría, Diego, porque mi corazón ya sabe que tú eres su hogar.`,
+`No importa lo que pase, Diego, siempre estaré a tu lado, en lo bueno y en lo no tan bueno.`,
+`Te amo Diego, no solo por quien eres, sino por cómo me haces sentir cada día.`
+];
+
+function revelarPoema(){
+const poema=poemas[Math.floor(Math.random()*poemas.length)];
+const contenedor=document.getElementById("poema");
+const scroll=document.getElementById("scrollContainer");
+contenedor.innerHTML="";
+scroll.classList.add("show");
+let i=0;
+function escribir(){
+if(i<poema.length){
+contenedor.innerHTML+=poema.charAt(i);
+i++;
+setTimeout(escribir,35);
+}
+}
+escribir();
+}
+
+/* 🎵 YOUTUBE */
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '0', width: '0',
+        videoId: 'O-aavAlSYgc',
+        playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'O-aavAlSYgc' }
+    });
+}
+</script>
+</body>
+</html>
